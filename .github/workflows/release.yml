@@ -28,7 +28,9 @@ env:
 jobs:
   dmg:
     name: dmg
-    runs-on: macos-latest
+    # ponytail: macos-15 (arm64) instead of macos-latest: macos-26 arm64 pool
+    # was queueing 15 min then cancelling ("job was not acquired by Runner").
+    runs-on: macos-15
     timeout-minutes: 90
     # The signing and notary secrets live in this environment only (Settings,
     # Environments, release), so no other job or workflow can read them.
